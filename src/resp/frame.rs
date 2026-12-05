@@ -10,7 +10,7 @@ pub enum Frame {
     Array(Vec<Frame>),
 }
 
-Impl Frame {
+impl Frame {
     pub fn ok() -> Frame {
         Frame::Simple("OK".to_string())
     }

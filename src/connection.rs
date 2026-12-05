@@ -1,11 +1,11 @@
 use bytes::{Buf, BytesMut};
 use thiserror::Error;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
-use tokio::net::{TcpStream};
+use tokio::net::TcpStream;
 
-use crate::resp::encoder::encode;
-use crate::resp::parser::{parse, ParseError};
 use crate::resp::Frame;
+use crate::resp::encoder::encode;
+use crate::resp::parser::{ParseError, parse};
 
 #[derive(Debug, Error)]
 pub enum ConnectionError {
@@ -58,5 +58,5 @@ impl Connection {
         encode(frame, &mut out);
         self.stream.write_all(&out).await?;
         Ok(())
-    }    
+    }
 }

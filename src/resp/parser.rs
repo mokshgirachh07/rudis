@@ -27,11 +27,7 @@ pub fn parse(buf: &[u8]) -> Result<Option<(Frame, usize)>, ParseError> {
     parse_at(buf, 0, 0)
 }
 
-fn parse_at(
-    buf: &[u8],
-    pos: usize,
-    depth: usize,
-) -> Result<Option<(Frame, usize)>, ParseError> {
+fn parse_at(buf: &[u8], pos: usize, depth: usize) -> Result<Option<(Frame, usize)>, ParseError> {
     if depth > MAX_DEPTH {
         return Err(ParseError::TooDeep);
     }
@@ -45,7 +41,7 @@ fn parse_at(
             let Some((line, next)) = read_line(buf, pos) else {
                 return Ok(None);
             };
-            let s utf8(line)?;
+            let s = utf8(line)?;
             Ok(Some((Frame::Simple(s), next)))
         }
 
@@ -74,7 +70,6 @@ fn parse_at(
             }
             if !(0..=MAX_BULK_LEN).contains(&len) {
                 return Err(ParseError::InvalidLength);
-
             }
             let len = len as usize;
             let end = next + len; // end of the payload
